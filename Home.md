@@ -1,5 +1,7 @@
 Welcome to the haskell_lunch wiki!
 
+## Codes
+
 Short solution for pangram:
 
 ```haskell
