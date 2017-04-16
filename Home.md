@@ -20,13 +20,13 @@ isPangram text =
 Advanced (ie over-engineered 🙃) solution to leap:
 
 ```haskell
-import Control.Monad (liftM2)
+import Control.Applicative (liftA2)
 
 type PredicateCombinator a = (a -> Bool) -> (a -> Bool) -> a -> Bool
 
 makePredicateCombinator :: (Bool -> Bool -> Bool) -> PredicateCombinator a
 makePredicateCombinator =
-  liftM2
+  liftA2
 
 (&&->) :: PredicateCombinator a
 (&&->) =
