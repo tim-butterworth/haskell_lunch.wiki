@@ -44,3 +44,8 @@ isLeapYear =
     isNotDivisibleBy100 = (/=0) . flip mod 100
     isDivisibleBy400 = (==0) . flip mod 400
 ```
+
+## Pro-tips
+* [Hoogle](https://www.haskell.org/hoogle/) is your friend
+* [Intero](https://commercialhaskell.github.io/intero/) is another friend
+* [Spacemacs](http://spacemacs.org/) may be your best friend
