@@ -16,3 +16,31 @@ isPangram text =
     normed = fmap toLower text
     isIn = flip elem
 ```
+
+Advanced (ie over-engineered 🙃) solution to leap:
+
+```haskell
+import Control.Monad (liftM2)
+
+type PredicateCombinator a = (a -> Bool) -> (a -> Bool) -> a -> Bool
+
+makePredicateCombinator :: (Bool -> Bool -> Bool) -> PredicateCombinator a
+makePredicateCombinator =
+  liftM2
+
+(&&->) :: PredicateCombinator a
+(&&->) =
+  makePredicateCombinator (&&)
+
+(||->) :: PredicateCombinator a
+(||->) =
+  makePredicateCombinator (||)
+
+isLeapYear :: Integer -> Bool
+isLeapYear =
+  isDivisibleBy4 &&-> (isNotDivisibleBy100 ||-> isDivisibleBy400)
+  where
+    isDivisibleBy4 = (==0) . flip mod 4
+    isNotDivisibleBy100 = (/=0) . flip mod 100
+    isDivisibleBy400 = (==0) . flip mod 400
+```
